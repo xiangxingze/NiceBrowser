@@ -1,0 +1,25 @@
+services:
+  server:
+    build:
+      context: ../..
+      dockerfile: deploy/docker/server.Dockerfile
+    environment:
+      NB_SERVER_LISTEN: "0.0.0.0:8080"
+    ports:
+      - "8080:8080"
+    restart: unless-stopped
+
+  worker-node-1:
+    build:
+      context: ../..
+      dockerfile: deploy/docker/agent.Dockerfile
+    environment:
+      NB_LISTEN_ADDR: "0.0.0.0:17890"
+      NB_DATA_DIR: "/app/data"
+      NB_HEADLESS: "false"
+    volumes:
+      - ./worker-data:/app/data
+    ports:
+      - "17890:17890"
+      - "6080:6080"
+    restart: unless-stopped
